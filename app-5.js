@@ -69,9 +69,23 @@ function reportCard(){
     <div class="row" style="margin-top:10px"><button class="btn primary" data-action="repGo" ${repBusy?"disabled":""}>${rep?"Regenerate":"Generate"} report</button></div></section>`;
 }
 const _vToday5=viewToday;
-viewToday=function(){ return _vToday5().replace('<section class="card"><h2>Meals today</h2>',m=>reportCard()+m); };
+viewToday=function(){ return _vToday5().replace('<footer>',m=>reportCard()+m); };   // food & drink sit right under the shot and medication cards; report goes after them
+
+/* Take a photo straight from the camera, or pick one from the gallery */
+const _mealModal5=mealModal;
+mealModal=function(){
+  _mealModal5();
+  const m=document.getElementById("modal"); if(!m) return;
+  const inp=m.querySelector("input[name=photo]"); if(!inp) return;
+  inp.hidden=true;
+  const row=document.createElement("div"); row.className="row"; row.style.marginTop="6px";
+  row.innerHTML='<button type="button" class="btn" data-action="mealCam">\u{1F4F7} Take photo</button><button type="button" class="btn" data-action="mealGallery">\u{1F5BC} Choose photo</button><input type="file" name="photo" accept="image/*" capture="environment" data-cam="1" hidden>';
+  inp.after(row);
+};
 
 Object.assign(actions,{
+  mealCam:()=>{ const i=document.querySelector("#modal input[data-cam]"); if(i) i.click(); },
+  mealGallery:()=>{ const i=document.querySelector("#modal input[name=photo]:not([data-cam])"); if(i) i.click(); },
   repDay:el=>{ repDay=el.dataset.d==="t"?"t":"y"; repMsg=""; render(); },
   repGo:async()=>{
     if(repBusy) return;
@@ -91,6 +105,6 @@ Object.assign(actions,{
   }
 });
 
-const APP_VERSION5="1.6.0", APP_DATE5="18 Nov 2026";
+const APP_VERSION5="1.6.1", APP_DATE5="26 Nov 2026";
 footerHtml=function(){ return `<footer>v${APP_VERSION5} · Released ${APP_DATE5} · Personal tracking · Medication amounts are estimates, not blood measurements or dosing advice.</footer>`; };
 render();
