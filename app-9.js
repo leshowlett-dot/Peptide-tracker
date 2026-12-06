@@ -41,5 +41,35 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="Enter"){ const pick=items[cmbAct>=0?cmbAct:0]; if(pick){ e.preventDefault(); e.stopImmediatePropagation(); cmbChoose(vis,pick.dataset.id); } }
   else if(e.key==="Escape"){ cmbClose(vis); }
 },true);
-footerHtml=function(){ return `<footer>v1.9.1 · Released 6 Dec 2026 · Personal tracking · Medication amounts are estimates, not blood measurements or dosing advice.</footer>`; };
+
+/* ---------- Silent in-app camera (no shutter sound: frame is grabbed from the live video) ---------- */
+{ const st=document.createElement("style"); st.textContent=`
+.cam{position:fixed;inset:0;z-index:90;background:#000;display:flex;flex-direction:column}
+.cam video{flex:1;min-height:0;width:100%;object-fit:cover;background:#000}
+.cam .bar2{display:flex;align-items:center;justify-content:space-between;padding:18px 24px calc(18px + env(safe-area-inset-bottom));background:#000}
+.cam .shut{width:72px;height:72px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.25);cursor:pointer}
+.cam .shut:active{background:#fff}
+.cam .cb{color:#fff;background:none;border:0;font-size:16px;padding:12px;min-width:70px;cursor:pointer}`; document.head.appendChild(st); }
+let camStream=null;
+function camStop(){ if(camStream){ camStream.getTracks().forEach(t=>t.stop()); camStream=null; } const c=document.getElementById("cam"); if(c) c.remove(); }
+async function camOpen(){
+  const fallback=()=>{ const i=document.querySelector("#modal input[data-cam]"); if(i) i.click(); };
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) return fallback();
+  try{ camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1920}},audio:false}); }
+  catch(e){ return fallback(); }
+  const c=document.createElement("div"); c.id="cam"; c.className="cam";
+  c.innerHTML='<video autoplay playsinline muted></video><div class="bar2"><button type="button" class="cb" data-action="camCancel">Cancel</button><button type="button" class="shut" aria-label="Take photo" data-action="camShot"></button><span style="min-width:70px"></span></div>';
+  document.body.appendChild(c); const v=c.querySelector("video"); v.srcObject=camStream; try{ await v.play(); }catch(e){}
+}
+Object.assign(actions,{
+  mealCam:camOpen, camCancel:camStop,
+  camShot:()=>{
+    const v=document.querySelector("#cam video"); if(!v||!v.videoWidth) return;
+    const k=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight)), c=document.createElement("canvas");
+    c.width=Math.round(v.videoWidth*k); c.height=Math.round(v.videoHeight*k); c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+    mealImg=c.toDataURL("image/jpeg",0.8); camStop();
+    const pv=document.getElementById("mealPrev"), st=document.getElementById("mealStatus");
+    if(pv){ pv.src=mealImg; pv.style.display="block"; } if(st) st.textContent="Photo ready. Tap Estimate from photo.";
+  }});
+footerHtml=function(){ return `<footer>v1.9.2 · Released 6 Dec 2026 · Personal tracking · Medication amounts are estimates, not blood measurements or dosing advice.</footer>`; };
 render();
