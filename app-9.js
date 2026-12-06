@@ -41,4 +41,5 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="Enter"){ const pick=items[cmbAct>=0?cmbAct:0]; if(pick){ e.preventDefault(); e.stopImmediatePropagation(); cmbChoose(vis,pick.dataset.id); } }
   else if(e.key==="Escape"){ cmbClose(vis); }
 },true);
+footerHtml=function(){ return `<footer>v1.9.1 · Released 6 Dec 2026 · Personal tracking · Medication amounts are estimates, not blood measurements or dosing advice.</footer>`; };
 render();
