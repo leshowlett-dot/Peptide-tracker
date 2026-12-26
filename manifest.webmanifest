@@ -7,8 +7,8 @@
   "id": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#091518",
-  "theme_color": "#091518",
+  "background_color": "#050505",
+  "theme_color": "#050505",
   "categories": ["health", "lifestyle"],
   "icons": [
     {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
