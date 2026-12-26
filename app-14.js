@@ -13,7 +13,11 @@ const COA=[["What a COA is","A record of tests on one specific sample. It should
  ["Sterility and endotoxin","Separate quality checks. An ordinary purity result establishes neither."],
  ["Traceability","A COA covers only the tested sample, not every batch from that seller."],
  ["Source","Reviews, reputation and years in business are not quality evidence. For human treatment the library points to licensed clinicians and regulated pharmacies."]];
-const LEARN=[["Research basics (lessons 0 to 3)","Evidence types, and how route and exposure change what a study means."],["Testing and quality (4 to 6)","Certificates of analysis, endotoxin, and differences between labs."],["How the body works (7 to 11)","Weight, hormones and cellular energy."],["Combination studies (12)","How researchers test interactions between compounds."]];
+const LESSONS=[
+ ["Research basics",[["0","Peptides 101: what are peptides?","What a peptide is, what approval means, and how to ask better questions."],["1","How to check a peptide claim","Telling a scientific finding apart from an exciting claim."],["2","How to read a human study","What a trial tells you: comparison groups, results, side effects and uncertainty."],["3","Oral versus injectable: exposure is not efficacy","Bioavailability and formulation, and why drug in the blood is not the same as a clinical outcome."]]],
+ ["Testing and quality",[["4","Understanding certificates of analysis","Identity, assay, purity and sterility each answer a different question."],["5","Endotoxins: beyond EU per vial","What the measurement indicates, why route matters, and why there is no universal passing number."],["6","When testing goes wrong","Why two labs can disagree, and how to investigate without cherry-picking."]]],
+ ["How the body works",[["7","Weight loss versus fat loss","What the scale, DXA scans and clinical outcomes actually measure."],["8","GLP-1, GIP, glucagon and amylin","Four signalling pathways behind modern obesity drugs."],["9","HGH versus growth hormone secretagogues","One hormonal axis, different ways of influencing it."],["10","The NAD+ ecosystem","NAD+, NMN, NR and NNMT inhibition are connected but not interchangeable."],["11","The mitochondrial toolbox","MOTS-c, elamipretide, AICAR, ATX-304 and SLU-PP-332 act on very different systems."]]],
+ ["Reading combination studies",[["12","How combination studies test synergy","Additivity, interactions, and the evidence needed to judge a combination."]]]];
 const LINKS=[["PubMed user guide","https://pubmed.ncbi.nlm.nih.gov/help/"],["How to read a ClinicalTrials.gov record","https://clinicaltrials.gov/study-basics/how-to-read-study-record"],["Drugs@FDA","https://www.fda.gov/drugs/drug-approvals-and-databases/about-drugsfda"],["FDA pyrogen and endotoxin testing Q&A","https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pyrogen-and-endotoxins-testing-questions-and-answers"],["Peptide Research Library (full site)","https://peptide-research-library.flaredchaff256.chatgpt.site/academy.html?edition=32"]];
 const _guide14=guideHtml;
 guideHtml=function(){
@@ -25,11 +29,12 @@ guideHtml=function(){
    <div class="subh">Reading a certificate of analysis</div>
    ${COA.map(([t,d])=>`<div class="small" style="margin-bottom:6px"><b>${esc(t)}</b><br><span class="muted">${esc(d)}</span></div>`).join("")}
    <div class="small" style="margin-top:8px;color:var(--danger)">Regulator testing in Australia has found products with an ingredient missing, far below or far above the labelled amount, or a different substance entirely. Results apply to the samples tested, not every batch.</div>
-   <div class="subh">Learning path</div>
-   ${LEARN.map(([t,d])=>`<div class="small" style="margin-bottom:5px"><b>${esc(t)}</b> · <span class="muted">${esc(d)}</span></div>`).join("")}
+   <div class="subh">Learning path: 13 lessons</div>
+   <div class="small muted" style="margin-bottom:6px">Topic guide from the library. Read in order, or jump to testing, body systems or pharmacology. Full lessons are on the library site linked below.</div>
+   ${LESSONS.map(([g,ls])=>`<div class="small" style="margin:8px 0 4px;color:var(--accent);font-weight:700">${esc(g)}</div>`+ls.map(([n,t,d])=>`<div class="small" style="margin-bottom:6px"><b>${n} · ${esc(t)}</b><br><span class="muted">${esc(d)}</span></div>`).join("")).join("")}
    <div class="subh">Official references</div>
    ${LINKS.map(([t,u])=>`<div class="small" style="margin-bottom:5px"><a href="${u}" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">${esc(t)}</a></div>`).join("")}
   </details>`;
 };
-footerHtml=function(){ return `<footer>v1.10.4 · Released 26 Dec 2026 · Personal tracking · Medication amounts are estimates, not blood measurements or dosing advice.</footer>`; };
+footerHtml=function(){ return `<footer>v1.10.5 · Released 26 Dec 2026 · Personal tracking · Medication amounts are estimates, not blood measurements or dosing advice.</footer>`; };
 render();
